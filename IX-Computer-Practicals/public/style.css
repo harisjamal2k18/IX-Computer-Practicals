@@ -1,0 +1,530 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f5f5f5;
+}
+
+/* Reduced padding for practical pages (pages with back-button, not index page) */
+body:has(.back-button) {
+    padding: 0.5rem 2rem;
+    padding-bottom: 5rem;
+}
+
+/* Fallback for browsers that don't support :has() */
+body:not(:has(.container)) {
+    padding: 0.5rem 2rem;
+    padding-bottom: 5rem;
+}
+
+/* Ensure content has max-width on practical pages for better readability */
+body:has(.back-button) > *:not(header):not(footer) {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body:not(:has(.container)) > *:not(header):not(footer) {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header Styles - Green Theme */
+header {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+    color: white;
+}
+
+/* Container Styles */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+    padding-bottom: 80px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Practical List Styles - Each item in separate row */
+.practical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Alternative style for old Practical class (backward compatibility) - UPDATED FOR ONE PER ROW */
+.Practical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* Practical Item Styles - Green Theme */
+.practical-item {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    cursor: pointer;
+    width: 100%;
+}
+
+.practical-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.practical-item a {
+    display: flex;
+    align-items: center;
+    padding: 1.2rem;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+.practical-number {
+    background-color: #4CAF50;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-right: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.4);
+}
+
+.practical-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+    line-height: 1.4;
+}
+
+/* Practical Item Styles - Each in separate row with green theme */
+.Practical {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.2rem;
+    margin: 0;
+    background-color: white;
+    text-align: left;
+    border-radius: 8px;
+    border-left: 4px solid #4CAF50;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.Practical:hover {
+    background-color: #f1f8f4;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    border-left-color: #388e3c;
+}
+
+.Practical a {
+    color: #333;
+    text-decoration: none;
+    text-align: left;
+    font-weight: 500;
+    display: block;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Image Styles for Practical Pages */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading Styles */
+h1, h2 {
+    color: #4CAF50;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Reduce top margin for h1 on practical pages */
+body:has(.back-button) h1 {
+    margin-top: 0.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+h3 {
+    color: #4CAF50;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+ul, ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.objective, .steps, .conclusion {
+    margin-bottom: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Content padding for practical pages */
+body:has(.back-button) h1,
+body:has(.back-button) h2,
+body:has(.back-button) p,
+body:has(.back-button) ol,
+body:has(.back-button) ul {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+body:has(.back-button) > h1:first-of-type {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.steps ol {
+    padding-left: 20px;
+}
+
+.steps ol li {
+    margin-bottom: 15px;
+}
+
+.steps ol li strong,
+.steps ul li strong {
+    color: #4CAF50;
+}
+
+code {
+    background-color: #f5f5f5;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #d32f2f;
+}
+
+a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #388e3c;
+    text-decoration: underline;
+}
+
+/* Back Button Styles */
+.back-button {
+    display: inline-block;
+    margin-bottom: 1rem;
+    margin-top: 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.back-button:hover {
+    background-color: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    text-decoration: none;
+    color: white;
+}
+
+.back-button:active {
+    transform: translateY(0);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    header {
+        padding: 1.2rem 1rem;
+    }
+    
+    header h1 {
+        font-size: 1.4rem;
+    }
+    
+    /* Reduced padding for practical pages on mobile */
+    body:has(.back-button) {
+        padding: 0.5rem 1rem;
+        padding-bottom: 5rem;
+    }
+    
+    .container {
+        margin: 1rem auto;
+        padding: 1rem;
+        padding-bottom: 80px;
+        max-width: 100%;
+    }
+    
+    .practical-list {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .practical-item {
+        width: 100%;
+    }
+    
+    .practical-item a {
+        padding: 1rem;
+    }
+    
+    .practical-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        margin-right: 0.75rem;
+    }
+    
+    .practical-title {
+        font-size: 0.9rem;
+    }
+    
+    .Practical-list {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .Practical {
+        width: 100%;
+        margin: 0;
+        padding: 1rem;
+    }
+    
+    .Practical a {
+        font-size: 0.9rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    .objective, .steps, .conclusion {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Content padding for practical pages on mobile */
+    body:has(.back-button) h1,
+    body:has(.back-button) h2,
+    body:has(.back-button) p,
+    body:has(.back-button) ol,
+    body:has(.back-button) ul {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    .back-button {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+        margin-bottom: 1rem;
+        margin-top: 0;
+    }
+    
+    img {
+        margin: 1rem auto;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1rem 0.75rem;
+    }
+    
+    header h1 {
+        font-size: 1.2rem;
+    }
+    
+    /* Reduced padding for practical pages on small mobile */
+    body:has(.back-button) {
+        padding: 0.5rem 0.75rem;
+        padding-bottom: 5rem;
+    }
+    
+    .container {
+        padding: 0.75rem;
+        padding-bottom: 70px;
+        max-width: 100%;
+    }
+    
+    .practical-list {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+    
+    .practical-item {
+        width: 100%;
+    }
+    
+    .practical-item a {
+        padding: 0.9rem;
+    }
+    
+    .practical-number {
+        width: 35px;
+        height: 35px;
+        font-size: 1.1rem;
+        margin-right: 0.5rem;
+    }
+    
+    .practical-title {
+        font-size: 0.85rem;
+    }
+    
+    .Practical {
+        width: 100%;
+        padding: 0.9rem;
+        margin: 0;
+    }
+    
+    .Practical a {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+    
+    footer p {
+        font-size: 0.85rem;
+        padding: 0.8rem;
+    }
+    
+    h1 {
+        font-size: 1.3rem;
+    }
+    
+    h2 {
+        font-size: 1.1rem;
+    }
+    
+    .objective, .steps, .conclusion {
+        padding: 1.2rem;
+    }
+    
+    /* Content padding for practical pages on small mobile */
+    body:has(.back-button) h1,
+    body:has(.back-button) h2,
+    body:has(.back-button) p,
+    body:has(.back-button) ol,
+    body:has(.back-button) ul {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    .back-button {
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem;
+        margin-bottom: 1rem;
+        margin-top: 0;
+    }
+    
+    img {
+        margin: 0.8rem auto;
+    }
+}
+
+/* Tablet Styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .Practical-list {
+        flex-direction: column;
+    }
+    
+    .Practical {
+        width: 100%;
+    }
+}
+
+/* Print Styles */
+@media print {
+    header {
+        background-color: #4CAF50 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    footer {
+        position: relative;
+    }
+    
+    .back-button {
+        display: none;
+    }
+}
